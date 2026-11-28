@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends
 
 from auth import current_user
 from db import PRODUCT_META, connect
+from receipts import COUNT_PROPOSALS_EXECUTED_VERIFIED, proposal_executed_without_receipt
 
 router = APIRouter(prefix="/api/dashboard", tags=["dashboard"])
 
@@ -21,6 +22,8 @@ def dashboard(user=Depends(current_user)):
                 "SELECT status, COUNT(*) c FROM proposals GROUP BY status"
             ).fetchall()
         }
+        executed_verified = conn.execute(COUNT_PROPOSALS_EXECUTED_VERIFIED).fetchone()["c"]
+        unreceipted = len(proposal_executed_without_receipt(conn))
         queue_ready = c("SELECT COUNT(*) FROM timelock_queue WHERE status='ready'")
         queue_queued = c("SELECT COUNT(*) FROM timelock_queue WHERE status='queued'")
         frozen_snaps = c("SELECT COUNT(*) FROM power_snapshots WHERE status='frozen'")
@@ -37,6 +40,8 @@ def dashboard(user=Depends(current_user)):
             "timelock_queued": queue_queued,
             "timelock_ready": queue_ready,
             "receipts": c("SELECT COUNT(*) FROM execution_receipts"),
+            "executed_verified": int(executed_verified),
+            "executed_unreceipted": int(unreceipted),
             "vetoes": c("SELECT COUNT(*) FROM veto_records"),
             "open_locks": c("SELECT COUNT(*) FROM resource_locks"),
         }

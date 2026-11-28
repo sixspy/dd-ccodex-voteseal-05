@@ -161,6 +161,7 @@ th { color: #8aa0ba; font-weight: 560; }
 .tag.ok { border-color: var(--ok); color: #8fd6b4; }
 .tag.warn { border-color: var(--warn); color: #e0b07a; }
 .tag.bad { border-color: var(--bad); color: #e09a9a; }
+.mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.8rem; word-break: break-all; }
 .form-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));

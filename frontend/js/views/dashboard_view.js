@@ -19,6 +19,8 @@ window.VSDashboard = {
         '冻结快照': d.frozen_snapshots,
         '时锁排队': d.timelock_queued,
         '可执行': d.timelock_ready,
+        '已上链(同源)': d.executed_verified,
+        '无回执执行': d.executed_unreceipted,
         '执行回执': d.receipts,
         '否决': d.vetoes,
         '争用锁': d.open_locks
@@ -29,6 +31,10 @@ window.VSDashboard = {
       <p>{{ d.skeleton }}</p>
       <p class="msg">领域 {{ d.domain }} · {{ d.sub }}</p>
       <h2>提案状态分布</h2>
+      <p class="msg" :class="d.executed_unreceipted ? 'err' : ''">
+        executed 共 {{ d.proposals_by_status.executed || 0 }} · 其中正式回执同源 {{ d.executed_verified }}
+        <span v-if="d.executed_unreceipted"> · 无回执 executed {{ d.executed_unreceipted }}（不计已上链）</span>
+      </p>
       <div class="grid-cards">
         <div class="stat" v-for="(v,k) in d.proposals_by_status" :key="k">
           <div class="k">{{ k }}</div><div class="v">{{ v }}</div>

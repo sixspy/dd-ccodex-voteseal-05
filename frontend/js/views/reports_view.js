@@ -23,6 +23,10 @@ window.VSReports = {
     <div class="msg err" v-if="err">{{ err }}</div>
     <div class="panel" v-if="funnel">
       <h2>提案漏斗</h2>
+      <p class="msg" :class="funnel.unreceipted_executed ? 'err' : ''">
+        已上链（正式回执同源）{{ funnel.executed_verified }}
+        <span v-if="funnel.unreceipted_executed"> · 无回执 executed {{ funnel.unreceipted_executed }}（不计已上链）</span>
+      </p>
       <div class="grid-cards">
         <div class="stat" v-for="s in funnel.stages" :key="s.status">
           <div class="k">{{ s.status }}</div>
@@ -34,6 +38,10 @@ window.VSReports = {
     <div class="panel" v-if="water">
       <h2>时锁水位</h2>
       <p>已过 ETA 仍排队：{{ water.queued_past_eta }}</p>
+      <p class="msg" :class="water.executed_unreceipted ? 'err' : ''">
+        已上链（正式回执同源）{{ water.executed_verified }}
+        <span v-if="water.executed_unreceipted"> · 无回执 executed {{ water.executed_unreceipted }}（不计已上链）</span>
+      </p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>状态</th><th>数量</th><th>最早 ETA</th><th>最晚 ETA</th></tr></thead>
@@ -64,6 +72,10 @@ window.VSReports = {
     <div class="panel" v-if="latency">
       <h2>执行时延</h2>
       <p>样本 {{ latency.count }} · 平均 {{ latency.avg_latency_secs }} 秒 · 最大 {{ latency.max_latency_secs }}</p>
+      <p class="msg" :class="latency.excluded_unreceipted ? 'err' : ''">
+        仅统计正式回执条目
+        <span v-if="latency.excluded_unreceipted"> · 已剔除无回执 executed {{ latency.excluded_unreceipted }} 条</span>
+      </p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>时锁</th><th>提案</th><th>时延秒</th></tr></thead>
